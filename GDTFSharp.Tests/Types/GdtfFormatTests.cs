@@ -124,8 +124,8 @@ public class GdtfFormatTests
     [Fact]
     public void Matrix_RotationMatchesSpecLayout()
     {
-        // 90° around Z in GDTF (column-vector) layout: first column is the image of X = (0,1,0).
-        Assert.True(GdtfFormat.TryParseMatrix("{0,-1,0,0}{1,0,0,0}{0,0,1,0}{0,0,0,1}", out var matrix));
+        // 90° around Z: the first row is the axis u, the image of X = (0,1,0); v, the image of Y, is (-1,0,0).
+        Assert.True(GdtfFormat.TryParseMatrix("{0,1,0,0}{-1,0,0,0}{0,0,1,0}{0,0,0,1}", out var matrix));
         var x = Vector3.Transform(Vector3.UnitX, matrix);
         Assert.Equal(0f, x.X, 5);
         Assert.Equal(1f, x.Y, 5);
@@ -134,6 +134,26 @@ public class GdtfFormatTests
         for (var row = 0; row < 4; row++)
         for (var column = 0; column < 4; column++)
             Assert.Equal(matrix[row, column], rotation[row, column], 5);
+    }
+
+    [Fact]
+    public void Matrix_TurnsAndMovesLikeTheFixtureBuilder()
+    {
+        // a lens of a ring of lenses: −15° around Z at (27 mm, 100 mm), its Y axis points away from the centre
+        const string text = "{0.965926,-0.258819,0,0.027}{0.258819,0.965926,0,0.1}{0,0,1,-0.001}{0,0,0,1}";
+        Assert.True(GdtfFormat.TryParseMatrix(text, out var matrix));
+        var expected = Matrix4x4.CreateRotationZ(-15 * MathF.PI / 180) * Matrix4x4.CreateTranslation(0.027f, 0.1f, -0.001f);
+        for (var row = 0; row < 4; row++)
+        for (var column = 0; column < 4; column++)
+            Assert.Equal(expected[row, column], matrix[row, column], 5);
+        var y = Vector3.TransformNormal(Vector3.UnitY, matrix);
+        var radial = Vector3.Normalize(new Vector3(0.027f, 0.1f, 0));
+        Assert.True(Vector3.Dot(y, radial) > 0.999f);
+        Assert.Equal(new Vector3(0.027f, 0.1f, -0.001f), Vector3.Transform(Vector3.Zero, matrix));
+        // written back in the same layout: the offset in the fourth column, the axes as rows
+        Assert.True(GdtfFormat.TryParseMatrix(GdtfFormat.FormatMatrix(matrix), out var again));
+        Assert.Equal(matrix, again);
+        Assert.StartsWith("{0.965926,-0.258819,0,0.027}", GdtfFormat.FormatMatrix(matrix).Replace(".000000", ""));
     }
 
     [Theory]

@@ -77,8 +77,9 @@ available. `Find…` helpers look nodes up by name.
 
 `Geometry.Position` is a `System.Numerics.Matrix4x4` in the usual .NET convention: build it with
 `Matrix4x4.CreateTranslation`/`CreateRotationZ`, apply it with `Vector3.Transform`, compose with `child * parent`.
-The reader and writer convert from and to GDTF's matrix layout, which is the transpose. `AbsolutePosition` gives the
-transform relative to the fixture origin.
+The reader and writer convert from and to GDTF's matrix layout `{u1,u2,u3,o1}{v1,v2,v3,o2}{w1,w2,w3,o3}{0,0,0,1}`: the
+axes u, v, w stay the rows (as in MVR), the offset o moves to the fourth row. `AbsolutePosition` gives the transform
+relative to the fixture origin.
 
 ## Creating a fixture
 

@@ -199,10 +199,11 @@ namespace GDTFSharp.Types
         public static string FormatColorArray(IEnumerable<ColorCIE> colors) => string.Concat(colors.Select(c => "{" + c + "}"));
 
         /// <summary>
-        /// Parses a GDTF <c>Matrix</c> into a <see cref="Matrix4x4"/> in System.Numerics convention. GDTF stores the rows of
-        /// a column-vector transform (rotation in the first three columns, translation in the fourth); System.Numerics uses
-        /// row vectors, so the result is the transpose: the translation ends up in M41, M42, M43 as with
-        /// <see cref="Matrix4x4.CreateTranslation(Vector3)"/>, and <see cref="Vector3.Transform(Vector3, Matrix4x4)"/> applies it.
+        /// Parses a GDTF <c>Matrix</c> into a <see cref="Matrix4x4"/> in System.Numerics convention. GDTF writes
+        /// <c>{u1,u2,u3,o1}{v1,v2,v3,o2}{w1,w2,w3,o3}{0,0,0,1}</c>: the first three values of the first three rows are the axes
+        /// u, v, w of the geometry in its parent (as the rows of an MVR <c>Matrix</c>), the fourth values the offset. System.Numerics
+        /// uses row vectors, so the axes stay rows (M11..M33) and the offset ends up in M41, M42, M43 as with
+        /// <see cref="Matrix4x4.CreateTranslation(Vector3)"/>; <see cref="Vector3.Transform(Vector3, Matrix4x4)"/> applies it.
         /// <c>None</c> gives the identity.
         /// </summary>
         public static bool TryParseMatrix(string? value, out Matrix4x4 result)
@@ -210,19 +211,22 @@ namespace GDTFSharp.Types
             result = Matrix4x4.Identity;
             if (value != null && value.Trim() == "None") return true;
             if (!TryParseBracketedRows(value, 4, 4, out var m)) return false;
-            result = Matrix4x4.Transpose(
-                new Matrix4x4(m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], m[12], m[13], m[14], m[15]));
+            result = new Matrix4x4(
+                m[0], m[1], m[2], m[12],
+                m[4], m[5], m[6], m[13],
+                m[8], m[9], m[10], m[14],
+                m[3], m[7], m[11], m[15]);
             return true;
         }
 
         /// <summary>Writes a System.Numerics transform as a GDTF <c>Matrix</c> (the inverse of <see cref="TryParseMatrix"/>).</summary>
         public static string FormatMatrix(Matrix4x4 transform)
         {
-            var m = Matrix4x4.Transpose(transform);
+            var m = transform;
             return FormatBracketedRows(new[]
         {
-            m.M11, m.M12, m.M13, m.M14, m.M21, m.M22, m.M23, m.M24,
-            m.M31, m.M32, m.M33, m.M34, m.M41, m.M42, m.M43, m.M44
+            m.M11, m.M12, m.M13, m.M41, m.M21, m.M22, m.M23, m.M42,
+            m.M31, m.M32, m.M33, m.M43, m.M14, m.M24, m.M34, m.M44
         }, 4);
         }
 

@@ -15,7 +15,7 @@
 
   <PropertyGroup>
     <PackageId>GDTFSharp</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>DMXControl Projects e.V.</Authors>
     <Copyright>Copyright (c) 2024 DMXControl Projects e.V.</Copyright>
     <Description>Read, write, create and validate GDTF fixture type files (General Device Type Format, DIN SPEC 15800, GDTF 1.2) in .NET. Typed model with resolved references, .gdtf archive handling, DMX footprint helpers and spec validation.</Description>

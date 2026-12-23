@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.1.0 – unreleased
+## 0.1.1 – unreleased
+
+- Fixed: the rotation of `Matrix` values (`Geometry.Position`) was read and written the wrong way round. GDTF writes the
+  axes u, v, w of a geometry as the first three values of the first three rows and the offset as their fourth value; the
+  axes are now kept as rows of the `Matrix4x4` instead of being transposed. Geometries turned around Z by +15° were read
+  as −15° and vice versa (visible in fixtures with turned lenses or cells); the offset was read correctly before.
+
+## 0.1.0
 
 First release: the complete GDTF 1.2 format (DIN SPEC 15800:2022).
 
