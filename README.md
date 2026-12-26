@@ -1,5 +1,7 @@
 # GDTFSharp
 
+[![Coverage](https://codecov.io/gh/DMXControl/GDTFSharp/branch/main/graph/badge.svg)](https://codecov.io/gh/DMXControl/GDTFSharp)
+
 Read, write, create and validate [GDTF](https://gdtf.eu/) fixture type files in .NET.
 
 GDTF (General Device Type Format, DIN SPEC 15800) describes lighting fixtures: their attributes, wheels, geometry,
