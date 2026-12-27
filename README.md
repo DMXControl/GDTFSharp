@@ -1,6 +1,8 @@
 # GDTFSharp
 
-[![Coverage](https://raw.githubusercontent.com/DMXControl/GDTFSharp/badges/coverage.svg)](https://github.com/DMXControl/GDTFSharp/actions/workflows/ci.yml?query=branch%3Amain)
+[![Build](https://github.com/DMXControl/GDTFSharp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DMXControl/GDTFSharp/actions/workflows/ci.yml?query=branch%3Amain)
+[![Tests](https://raw.githubusercontent.com/DMXControl/GDTFSharp/badges/tests.svg)](https://github.com/DMXControl/GDTFSharp/actions/workflows/ci.yml?query=branch%3Amain)
+[![Coverage](https://raw.githubusercontent.com/DMXControl/GDTFSharp/badges/coverage.svg)](https://github.com/DMXControl/GDTFSharp/blob/badges/coverage.md)
 
 Read, write, create and validate [GDTF](https://gdtf.eu/) fixture type files in .NET.
 
